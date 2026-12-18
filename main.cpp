@@ -13,6 +13,7 @@ int main(){
 
     string jogada;
     cout << "Defina a sua jogada no seguinte formato: XdYk(h/l)(+/-)Z" << endl;
+    cout << "Ou no formato: XdY(+/-)Z caso queira a soma dos dados lançados" << endl;
     cout << "X = Quantidade de dados lançados" << endl;
     cout << "Y = Quantidade de lados do dado lançado" << endl;
     cout << "(h/l) = Significam, respectivamente, Highest ou Lowest. Representa se a jogada será com vantagem ou desvantagem" << endl;
@@ -33,25 +34,87 @@ int main(){
 
 int ResultFinder(string jogada){
     int DadosLancados = 0, TipoDado = 0, ValorExtra = 0;
-    char TipoVantagem, Sinal;
+    char TipoVantagem = '\0', Sinal = '\0';
     vector<int> Resultados;
 
         int lidos = sscanf(
-        jogada.c_str(), "%dd%dk%c%c%d",
-        &DadosLancados, &TipoDado, &TipoVantagem, &Sinal, &ValorExtra
-    );
+            jogada.c_str(), "%dd%dk%c%c%d",
+            &DadosLancados, &TipoDado, &TipoVantagem, &Sinal, &ValorExtra
+        );
 
-    if(lidos != 3 && lidos != 5){
-        throw invalid_argument("Formato invalido. Use XdYk(h/l)(+/-)Z.");
+        bool haVantagem = (lidos == 3 || lidos == 5);
+
+    if(!haVantagem){
+        DadosLancados = 0, TipoDado = 0, ValorExtra = 0;
+        Sinal = '\0';
+
+        int lidosNormal = sscanf(
+            jogada.c_str(), "%dd%d%c%d", 
+            &DadosLancados, &TipoDado, &Sinal, &ValorExtra
+        );
+
+        if(lidosNormal != 2 && lidosNormal != 4){
+            throw invalid_argument("Formato invalido. Use XdY(+/-)Z ou XdYk(h/l)(+/-)Z.");
+        }
+        if(lidosNormal == 4 && Sinal != '+' && Sinal != '-'){
+            throw invalid_argument("Sinal invalido. Use '+' ou '-'.");
+        }
+
+        lidos = lidosNormal;
+    }
+
+    if(lidos < 2 || lidos > 5){
+        throw invalid_argument("Formato invalido. Use XdY(+/-)Z ou XdYk(h/l)(+/-)Z.");
     }
     
     if(DadosLancados <= 0){
         throw invalid_argument("A quantidade de dados deve ser maior que zero.");
     }
-    if(TipoVantagem != 'h' && TipoVantagem != 'H' &&
-        TipoVantagem != 'l' && TipoVantagem != 'L'){
+    if(lidos == 3 || lidos == 5){
+        if(TipoVantagem != 'h' && TipoVantagem != 'H' &&
+            TipoVantagem != 'l' && TipoVantagem != 'L'){
             throw invalid_argument("Use 'h' para vantagem ou 'l' para desvantagem");
         }
+    }
+
+    if((lidos == 2 || lidos == 4) && DadosLancados > 0){
+        for(int i = 0; i < DadosLancados; i++){
+            switch (TipoDado){
+                case 4:
+                    Resultados.push_back(d4());
+                    break;
+                case 6:
+                    Resultados.push_back(d6());
+                    break;
+                case 8:
+                    Resultados.push_back(d8());
+                    break;
+                case 10:
+                    Resultados.push_back(d10());
+                    break;
+                case 12:
+                    Resultados.push_back(d12());
+                    break;
+                case 20:
+                    Resultados.push_back(d20());
+                    break;
+                case 100:
+                    Resultados.push_back(d100());
+                    break;
+                default:
+                    throw invalid_argument("Tipo de dado invalido. Os tipos validos são: d4, d6, d8, d10, d12, d20 e d100.");
+            }
+        } 
+        int soma = 0;
+        for(size_t i = 0; i < Resultados.size(); i++) soma += Resultados[i];
+
+        if(lidos == 4){
+            if(Sinal == '+') return soma + ValorExtra;
+            if(Sinal == '-') return soma - ValorExtra;
+            throw invalid_argument("Formato invalido. Use XdY(+/-)Z ou XdYk(h/l)(+/-)Z.");
+        }
+        return soma;
+    }
 
     if(lidos == 3 && DadosLancados > 0){
         for(int i = 0; i < DadosLancados; i++){
@@ -78,8 +141,7 @@ int ResultFinder(string jogada){
                     Resultados.push_back(d100());
                     break;
                 default:
-                    cout << "Tipo de dado inválido, tente novamente" << endl;
-                    return -1;
+                    throw invalid_argument("Tipo de dado invalido. Os tipos validos são: d4, d6, d8, d10, d12, d20 e d100.");
             }
         }
         if(TipoVantagem == 'h' || TipoVantagem == 'H'){
@@ -100,7 +162,7 @@ int ResultFinder(string jogada){
             }
             return menor;
         }
-        return -1;
+        throw invalid_argument("Formato invalido. Use XdY(+/-)Z ou XdYk(h/l)(+/-)Z.");
 
     }
     else if(lidos == 5 && DadosLancados > 0){
@@ -128,7 +190,7 @@ int ResultFinder(string jogada){
                     Resultados.push_back(d100());
                     break;
                 default:
-                    throw invalid_argument("Tipo de dado inválido");
+                    throw invalid_argument("Tipo de dado invalido. Os tipos validos são: d4, d6, d8, d10, d12, d20 e d100.");
             }
         }
         if(TipoVantagem == 'h' || TipoVantagem == 'H'){
@@ -164,5 +226,5 @@ int ResultFinder(string jogada){
             }
         }
     }
-    return -1;
+    throw invalid_argument("Formato invalido. Use XdY(+/-)Z ou XdYk(h/l)(+/-)Z.");
 }
