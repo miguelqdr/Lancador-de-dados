@@ -15,6 +15,7 @@ Programa em linha de comando (CLI) escrito em C++ para simular rolagens de dados
 Ao executar o programa, informe a jogada nos seguintes formatos:
 
 *Para jogadas com vantagem ou desvantagem:* `XdYk(h/l)(+/-)Z`
+
 *Para jogadas normais:* `XdY(+/-)Z`
 
 - `X`: quantidade de dados lançados (maior que zero)
