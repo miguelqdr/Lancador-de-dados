@@ -4,7 +4,7 @@ Programa em linha de comando (CLI) escrito em C++ para simular rolagens de dados
 
 ## Funcionalidades
 
-- Suporte aos dados clássicos de RPG: **d4, d6, d8, d10, d12, d20 e d100**
+- Suporte para qualquer valor inteiro
 - Geração de números aleatórios usando `std::mt19937` e `std::uniform_int_distribution`
 - Mecânica de **vantagem** (`kh`) e **desvantagem** (`kl`), aceitando letras minúsculas ou maiúsculas
 - Suporte opcional a modificadores de soma (`+`) e subtração (`-`)
@@ -17,7 +17,7 @@ Ao executar o programa, informe a jogada no seguinte formato:
 `XdYk(h/l)(+/-)Z`
 
 - `X`: quantidade de dados lançados (maior que zero)
-- `Y`: quantidade de lados do dado (`4`, `6`, `8`, `10`, `12`, `20` ou `100`)
+- `Y`: quantidade de lados do dado
 - `k(h/l)`: `h` (highest / vantagem) mantém o maior resultado; `l` (lowest / desvantagem) mantém o menor
 - `(+/-)Z`: modificador inteiro somado ou subtraído do resultado final *(opcional)*
 
@@ -41,6 +41,7 @@ Ao executar o programa, informe a jogada no seguinte formato:
 - `<string>`
 - `<vector>`
 - `<stdexcept>`
+- `<stdlib.h>`
 
 ### Em dados.cpp:
 - `<random>`

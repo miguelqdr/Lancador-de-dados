@@ -3,6 +3,7 @@
 #include <string>
 #include <vector>
 #include <stdexcept>
+#include <stdlib.h>
 #include "dados.hpp"
 
 using namespace std;
@@ -22,6 +23,8 @@ int main(){
     cout << "(+/-)Z = Valor inteiro adicionado ou subtraído do resultado final (Pode ser omitido)" << endl;
     cout << "Digite sua jogada: ";
     cin >> jogada;
+
+    system("clear");
 
     try{
         int resultado = ResultFinder(jogada);
@@ -79,31 +82,7 @@ int ResultFinder(string jogada){
 
     if((lidos == 2 || lidos == 4) && DadosLancados > 0){
         for(int i = 0; i < DadosLancados; i++){
-            switch (TipoDado){
-                case 4:
-                    Resultados.push_back(d4());
-                    break;
-                case 6:
-                    Resultados.push_back(d6());
-                    break;
-                case 8:
-                    Resultados.push_back(d8());
-                    break;
-                case 10:
-                    Resultados.push_back(d10());
-                    break;
-                case 12:
-                    Resultados.push_back(d12());
-                    break;
-                case 20:
-                    Resultados.push_back(d20());
-                    break;
-                case 100:
-                    Resultados.push_back(d100());
-                    break;
-                default:
-                    throw invalid_argument("Tipo de dado invalido. Os tipos validos são: d4, d6, d8, d10, d12, d20 e d100.");
-            }
+            Resultados.push_back(roll_dice(TipoDado));
         } 
         int soma = 0;
         for(size_t i = 0; i < Resultados.size(); i++) soma += Resultados[i];
@@ -118,32 +97,8 @@ int ResultFinder(string jogada){
 
     if(lidos == 3 && DadosLancados > 0){
         for(int i = 0; i < DadosLancados; i++){
-            switch (TipoDado){
-                case 4:
-                    Resultados.push_back(d4());
-                    break;
-                case 6:
-                    Resultados.push_back(d6());
-                    break;
-                case 8:
-                    Resultados.push_back(d8());
-                    break;
-                case 10:
-                    Resultados.push_back(d10());
-                    break;
-                case 12:
-                    Resultados.push_back(d12());
-                    break;
-                case 20:
-                    Resultados.push_back(d20());
-                    break;
-                case 100:
-                    Resultados.push_back(d100());
-                    break;
-                default:
-                    throw invalid_argument("Tipo de dado invalido. Os tipos validos são: d4, d6, d8, d10, d12, d20 e d100.");
-            }
-        }
+            Resultados.push_back(roll_dice(TipoDado));
+        } 
         if(TipoVantagem == 'h' || TipoVantagem == 'H'){
             int maior = Resultados[0];
             for(size_t i = 0; i < Resultados.size(); i++){
@@ -167,32 +122,8 @@ int ResultFinder(string jogada){
     }
     else if(lidos == 5 && DadosLancados > 0){
         for(int i = 0; i < DadosLancados; i++){
-            switch (TipoDado){
-                case 4:
-                    Resultados.push_back(d4());
-                    break;
-                case 6:
-                    Resultados.push_back(d6());
-                    break;
-                case 8:
-                    Resultados.push_back(d8());
-                    break;
-                case 10:
-                    Resultados.push_back(d10());
-                    break;
-                case 12:
-                    Resultados.push_back(d12());
-                    break;
-                case 20:
-                    Resultados.push_back(d20());
-                    break;
-                case 100:
-                    Resultados.push_back(d100());
-                    break;
-                default:
-                    throw invalid_argument("Tipo de dado invalido. Os tipos validos são: d4, d6, d8, d10, d12, d20 e d100.");
-            }
-        }
+            Resultados.push_back(roll_dice(TipoDado));
+        } 
         if(TipoVantagem == 'h' || TipoVantagem == 'H'){
             int maior = Resultados[0];
             for(size_t i = 0; i < Resultados.size(); i++){
