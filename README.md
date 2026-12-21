@@ -12,9 +12,11 @@ Programa em linha de comando (CLI) escrito em C++ para simular rolagens de dados
 
 ## Formato de uso
 
-Ao executar o programa, informe a jogada no seguinte formato:
+Ao executar o programa, informe a jogada nos seguintes formatos:
 
-`XdYk(h/l)(+/-)Z`
+*Para jogadas com vantagem ou desvantagem:* `XdYk(h/l)(+/-)Z`
+
+*Para jogadas normais:* `XdY(+/-)Z`
 
 - `X`: quantidade de dados lançados (maior que zero)
 - `Y`: quantidade de lados do dado
@@ -22,7 +24,8 @@ Ao executar o programa, informe a jogada no seguinte formato:
 - `(+/-)Z`: modificador inteiro somado ou subtraído do resultado final *(opcional)*
 
 ### Exemplos
-
+- `4d12` — rola 4 dados de 12 lados e soma os resultados de cada um
+- `3d8+3` — rola 3 dados de 8 lados, soma os resultados de cada um e adiciona 3 ao resultado final
 - `2d20kh` — rola 2 dados de 20 lados e mantém o maior valor
 - `2d20kl` — rola 2 dados de 20 lados e mantém o menor valor
 - `3d6kh+4` — rola 3 dados de 6 lados, mantém o maior valor e soma 4 ao resultado
